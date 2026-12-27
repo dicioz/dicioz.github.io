@@ -25,3 +25,7 @@ Con un dominio tuo, aggiorna `og:image` in `index.html`.
 - `Cristian-Di-Cillo-CV.pdf`: il curriculum scaricabile
 
 Il carattere Archivo ha licenza SIL Open Font License, in `font/LICENZA.txt`.
+
+## Dopo ogni modifica a CSS o JavaScript
+
+Aumenta il numero in `stile.css?v=2` e `sito.js?v=2` dentro `index.html`, così chi ha già visitato il sito vede subito la versione nuova.
