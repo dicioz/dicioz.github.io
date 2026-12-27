@@ -1,3 +1,5 @@
+// testi nelle animazioni: la pagina in inglese usa questa tabella
+const EN=document.documentElement.lang==='en',DIZ={'colpi, 6-3 6-4': 'shots, 6-3 6-4', 'colpi, 6-3': 'shots, 6-3', 'colpi': 'shots', 'Macchina A': 'Machine A', 'Macchina B': 'Machine B', 'Macchina C': 'Machine C', 'si sistema': 'recovering', 'in attesa': 'waiting', 'deve fermarsi': 'needs to stop', 'in funzione': 'running', 'tocca a me': 'my turn', 'messaggio vecchio': 'old message', 'tocca a te': 'your turn'},tr=x=>EN&&DIZ[x]||x;
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t;
 const seg=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;if(still)document.documentElement.classList.add('still');
@@ -66,11 +68,11 @@ function padel(){const p=prog($('padel'),.78),W=innerWidth,H=$('padel').firstEle
  const pkx=PK/(HR.length-1),hp=$('hp'),ho=seg(q,pkx-.02,pkx+.05);hp.style.opacity=ho;hp.style.transform=`translate(${W*pkx-hp.offsetWidth-(m?0:0)}px,${ly-hp.offsetHeight-bw*.7}px)`;
  // contatore e set
  const C=$('pc'),co=seg(p,.25,.29)*(1-seg(p,.5,.54));C.style.opacity=co;C.style.transform=`translateY(${(1-co)*30}px)`;
- const N=Math.round(1538*cl(u/6));C.firstElementChild.textContent=N>999?'1.'+String(N-1000).padStart(3,'0'):N;C.lastElementChild.textContent=u>=6?'colpi, 6-3 6-4':u>=3?'colpi, 6-3':'colpi';
+ const N=Math.round(1538*cl(u/6));C.firstElementChild.textContent=N>999?(EN?'1,':'1.')+String(N-1000).padStart(3,'0'):N;C.lastElementChild.textContent=u>=6?tr('colpi, 6-3 6-4'):u>=3?tr('colpi, 6-3'):tr('colpi');
  cap($('pcap'),p<.17?0:p<.5?1:p<.81?2:3)}
 // SmartFab: il tempo T avanza con lo scroll. A e B chiedono a T=50, A si calibra 54-84, B aspetta e si calibra 90-116
 const cv=$('cv2'),cx=cv.getContext('2d'),rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5;return v-Math.floor(v)};
-const LN=[{n:'Macchina A',g:t=>.16+.0142*t,c:[54,84]},{n:'Macchina B',g:t=>.1+.0154*t,c:[90,116]},{n:'Macchina C',g:t=>.12+.0032*t,c:[999,1000]}];
+const LN=[{n:tr('Macchina A'),g:t=>.16+.0142*t,c:[54,84]},{n:tr('Macchina B'),g:t=>.1+.0154*t,c:[90,116]},{n:tr('Macchina C'),g:t=>.12+.0032*t,c:[999,1000]}];
 const val=(l,k,t)=>{const[a,b]=l.c,top=Math.min(l.g(Math.min(t,a)),.88),v=t<a?top:mix(top,.13,seg(t,a,b));return cl(v+Math.sin(t*.85+k*2)*.055+(rnd(t+k*300)-.5)*.07,.04,1)};
 function fab(){const p=prog($('fab'),.56),W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,2),m=W<=640,ft=$('ft');
  if(cv.width!==Math.round(W*d))cv.width=Math.round(W*d);if(cv.height!==Math.round(H*d))cv.height=Math.round(H*d);
@@ -80,7 +82,7 @@ function fab(){const p=prog($('fab'),.56),W=cv.clientWidth,H=cv.clientHeight,d=M
  const BLU='#1f45dc',RED='#e8425f',INK='#36091b',PNK='#ffc2cc',nx=ar-nd/2,ny=[];
  LN.forEach((l,k)=>{const y=ay+k*lh,hd=m?22:30,base=y+lh-(m?12:20),bh=base-y-hd,[a,b]=l.c,ask=k<2&&T>=50&&T<a,cal=T>=a&&T<b,col=cal?PNK:ask?RED:BLU;ny[k]=base-bh/2;
   cx.textBaseline='alphabetic';cx.textAlign='left';cx.fillStyle=INK;cx.font=F(700,m?15:19);cx.fillText(l.n,ax,y+(m?13:17));
-  const stt=cal?'si sistema':ask?(k===1&&T>54?'in attesa':'deve fermarsi'):'in funzione';
+  const stt=cal?tr('si sistema'):ask?(k===1&&T>54?tr('in attesa'):tr('deve fermarsi')):tr('in funzione');
   cx.font=F(500,m?14:17);cx.textAlign='right';cx.fillStyle=ask?'#c3223f':INK;if(!(k===1&&T>49.5&&T<55)&&!(k===2&&T>70&&T<77))cx.fillText(stt,ar,y+(m?13:17));
   cx.save();cx.beginPath();cx.rect(ax,y+hd,bw,bh);cx.clip();
   for(let t=Math.floor(T-n)-1;t<=T;t++){if(t<0)continue;const x=ax+(t-(T-n))*st,v=val(l,k,t)*Math.min(1,(T-t)*1.5),on=t>=a&&t<b;cx.fillStyle=on?PNK:k<2&&t>=50&&t<a?RED:BLU;box(x,base-v*bh,st*.66,v*bh,Math.min(4,st*.2));cx.fill()}
@@ -93,10 +95,10 @@ function fab(){const p=prog($('fab'),.56),W=cv.clientWidth,H=cv.clientHeight,d=M
  // messaggi fra i nodi
  const msg=(t,x,y,bg,fg,o=1,r=0)=>{cx.save();cx.globalAlpha=o;cx.translate(x,y);cx.rotate(r);cx.font=F(700,m?14:17);const w=cx.measureText(t).width+(m?18:26),h=m?28:36;box(-w/2,-h/2,w,h,h/2);cx.fillStyle=bg;cx.fill();cx.strokeStyle='#fff';cx.lineWidth=3;cx.stroke();cx.fillStyle=fg;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,0,1);cx.restore();return w};
  const e=nd*.62,go=seg(T,49.5,54),ap=(a,b)=>seg(T,a,a+1)*(1-seg(T,b-1,b));
- if(T>49.5&&T<55){msg('tocca a me',nx-(m?96:128),mix(ny[0]+e,ny[1]-e,go),RED,INK,ap(49.5,55));msg('tocca a me',nx-4,mix(ny[1]-e,ny[0]+e,go),RED,INK,ap(49.5,55))}
- if(T>70&&T<87){const f=seg(T,70,77),z=cl((T-77)/9);if(z<=0)msg('messaggio vecchio',nx-nd*(m?.75:.5),mix(ny[2]-e,ny[1]+e+10,f),'#d9d3d6',INK,ap(70,99));else{msg('messaggio vecchio',nx-nd*(m?.75:.5)-z*bw*.55,ny[1]+e+10-Math.sin(z*2.6)*lh*.35+z*z*lh*1.1,'#d9d3d6',INK,1-seg(z,.6,1),-z*2.2)}
+ if(T>49.5&&T<55){msg(tr('tocca a me'),nx-(m?96:128),mix(ny[0]+e,ny[1]-e,go),RED,INK,ap(49.5,55));msg(tr('tocca a me'),nx-4,mix(ny[1]-e,ny[0]+e,go),RED,INK,ap(49.5,55))}
+ if(T>70&&T<87){const f=seg(T,70,77),z=cl((T-77)/9);if(z<=0)msg(tr('messaggio vecchio'),nx-nd*(m?.75:.5),mix(ny[2]-e,ny[1]+e+10,f),'#d9d3d6',INK,ap(70,99));else{msg(tr('messaggio vecchio'),nx-nd*(m?.75:.5)-z*bw*.55,ny[1]+e+10-Math.sin(z*2.6)*lh*.35+z*z*lh*1.1,'#d9d3d6',INK,1-seg(z,.6,1),-z*2.2)}
   const k=1-cl(Math.abs(T-77.6)/2.4);if(k>0){cx.strokeStyle=INK;cx.globalAlpha=k;cx.lineWidth=4;box(nx-nd/2-7,ny[1]-nd/2-7,nd+14,nd+14,nd*.34);cx.stroke();cx.globalAlpha=1}}
- if(T>84&&T<91)msg('tocca a te',nx,mix(ny[0]+e,ny[1]-e*.4,seg(T,84.5,89.5)),'#e2ff45',INK,ap(84,91));
+ if(T>84&&T<91)msg(tr('tocca a te'),nx,mix(ny[0]+e,ny[1]-e*.4,seg(T,84.5,89.5)),'#e2ff45',INK,ap(84,91));
  cap($('fc'),T<49?0:T<69?1:T<86?2:3)}
 function food(){const r=$('food').getBoundingClientRect(),q=still?.5:cl((innerHeight-r.top)/(innerHeight+r.height)),W=document.documentElement.clientWidth,g=Math.max(W*.05,18);
  // le due scritte si incrociano restando sempre dentro lo schermo

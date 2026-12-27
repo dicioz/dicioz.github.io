@@ -18,14 +18,15 @@ Con un dominio tuo, aggiorna `og:image` in `index.html`.
 
 ## Dove mettere le mani
 
-- `index.html`: testi e sezioni
+- `index.html`: testi e sezioni in italiano
+- `en/index.html`: la stessa pagina in inglese, da aggiornare insieme a quella italiana
 - `css/stile.css`: aspetto
 - `js/sito.js`: animazioni, una funzione per sezione
 - `img/`: schermate e ritagli
-- `Cristian-Di-Cillo-CV.pdf`: il curriculum scaricabile
+- `Cristian-Di-Cillo-CV.pdf` e `Cristian-Di-Cillo-CV-EN.pdf`: i curriculum scaricabili
 
 Il carattere Archivo ha licenza SIL Open Font License, in `font/LICENZA.txt`.
 
 ## Dopo ogni modifica a CSS o JavaScript
 
-Aumenta il numero in `stile.css?v=2` e `sito.js?v=2` dentro `index.html`, così chi ha già visitato il sito vede subito la versione nuova.
+Aumenta il numero in `stile.css?v=4` e `sito.js?v=4` dentro `index.html` e `en/index.html`, così chi ha già visitato il sito vede subito la versione nuova.
