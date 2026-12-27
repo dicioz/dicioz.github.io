@@ -6,11 +6,11 @@ html{scroll-padding-top:56px}
 body{margin:0;background:var(--w);color:var(--ink);font:400 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0}h2{font-size:clamp(40px,6.4vw,84px);line-height:.98;font-weight:750;font-stretch:112%;letter-spacing:-.03em}
 a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.scene{position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.scene{position:relative;scroll-margin-top:-56px}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .pad{padding-inline:max(5vw,18px)}
 .still .scene{height:auto!important}.still .stage{position:relative}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-nav{position:fixed;z-index:9;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:52px;background:#fffffff2;font-size:15px}
+nav{position:fixed;z-index:9;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:52px;background:#fff;font-size:15px}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav div{display:flex;gap:clamp(14px,3vw,32px)}nav>a{font-weight:700}nav a:hover{text-decoration:underline}
 #top{height:300vh}
 #top h1 span{position:absolute;z-index:1;font-size:min(17.5vw,31svh);line-height:.86;font-weight:800;font-stretch:125%;letter-spacing:-.045em;white-space:nowrap}

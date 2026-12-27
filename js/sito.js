@@ -10,8 +10,9 @@ function fit(){for(const[e,m]of[$('l1'),$('l2')].map(e=>[e,innerWidth>640?.265:.
 // apertura: [x, y, larghezza] come frazioni dello schermo, poi rotazione e uscita
 const obs=[...document.querySelectorAll('.ob')],rat=[883/746,1,380/240,.45,863/752],
 big=[[.14,.75,.3,-9,-1.1,.5,-30],[.27,.5,.12,0,-1,-.6,0],[.79,.5,.15,10,1,.1,50],[.88,.21,.3,-14,.9,-.9,-60],[.5,.5,.4,3,0,1.5,16]],
+mid=[[.15,.56,.24,-9,-1.1,.4,-30],[.31,.37,.09,0,-1,-.6,0],[.85,.6,.12,10,1,.3,50],[.8,.34,.22,-14,.9,-.9,-60],[.5,.5,.34,3,0,1.5,16]],
 sm=[[.2,.7,.2,-9,-1.1,.7,-30],[.17,.27,.075,0,-1,-.7,0],[.85,.68,.115,10,1.1,.6,50],[.76,.255,.2,-14,1,-.9,-60],[.5,.47,.325,3,0,1.4,16]];
-function hero(){const p=prog($('top'),0),W=innerWidth,H=innerHeight,g=seg(p,.03,.6),L=W>640?big:sm;
+function hero(){const p=prog($('top'),0),W=innerWidth,H=innerHeight,g=seg(p,.03,.6),L=W<=640?sm:W/H<1.42?mid:big;
  obs.forEach((e,i)=>{const[x,y,w,r,dx,dy,dr]=L[i],k=Math.min(w*H,W*(W>640?.3:.66)),q=i===4?seg(p,.1,.62):g;e.style.width=k+'px';
   e.style.transform=`translate(${x*W-k/2+dx*W*.62*q}px,${y*H-k*rat[i]/2+dy*H*.85*q}px) rotate(${r+dr*q}deg) scale(${1+(i===4?0:.5)*q})`});
  $('l1').style.fontStretch=$('l2').style.fontStretch=mix(125,62,seg(p,0,.4))+'%';
