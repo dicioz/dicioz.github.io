@@ -8,16 +8,16 @@ const T=(e,x,y,s,o=1,r=0)=>{e.setAttribute('transform',`translate(${x} ${y}) rot
 // i titoli giganti stanno sempre nello schermo
 function fit(){for(const[e,m]of[$('l1'),$('l2')].map(e=>[e,innerWidth>640?.265:.31])){e.style.fontStretch='125%';e.style.fontSize='100px';e.style.fontSize=Math.min(innerWidth*.92/e.offsetWidth*100,innerHeight*m)+'px'}const f=Math.min(parseFloat($('l1').style.fontSize),parseFloat($('l2').style.fontSize));$('l1').style.fontSize=$('l2').style.fontSize=f+'px'}
 // apertura: [x, y, larghezza] come frazioni dello schermo, poi rotazione e uscita
-const obs=[...document.querySelectorAll('.ob')],rat=[883/746,1,380/240,.45,863/752],
-big=[[.14,.75,.3,-9,-1.1,.5,-30],[.27,.5,.12,0,-1,-.6,0],[.79,.5,.15,10,1,.1,50],[.88,.21,.3,-14,.9,-.9,-60],[.5,.5,.4,3,0,1.5,16]],
-mid=[[.15,.56,.24,-9,-1.1,.4,-30],[.31,.37,.09,0,-1,-.6,0],[.85,.6,.12,10,1,.3,50],[.8,.34,.22,-14,.9,-.9,-60],[.5,.5,.34,3,0,1.5,16]],
-sm=[[.2,.7,.2,-9,-1.1,.7,-30],[.17,.27,.075,0,-1,-.7,0],[.85,.68,.115,10,1.1,.6,50],[.76,.255,.2,-14,1,-.9,-60],[.5,.47,.325,3,0,1.4,16]];
+const obs=[...document.querySelectorAll('.ob')],rat=[236/360,190/260,380/240,1,620/300],
+big=[[.16,.73,.42,-6,-1.1,.5,-24],[.25,.44,.21,-4,-1,-.6,0],[.8,.51,.16,10,1,.1,50],[.89,.22,.21,10,.9,-.9,60],[.52,.49,.215,7,0,1.5,16]],
+mid=[[.17,.62,.29,-6,-1.1,.4,-24],[.21,.37,.18,-4,-1,-.6,0],[.85,.6,.12,10,1,.3,50],[.8,.35,.13,10,.9,-.9,60],[.52,.49,.215,7,0,1.5,16]],
+sm=[[.25,.645,.2,-7,-1.1,.7,-24],[.2,.25,.145,-4,-1,-.7,0],[.86,.62,.1,10,1.1,.6,50],[.86,.245,.115,10,1,-.9,60],[.52,.475,.2,6,0,1.5,16]];
 function hero(){const p=prog($('top'),0),W=innerWidth,H=innerHeight,g=seg(p,.03,.6),L=W<=640?sm:W/H<1.42?mid:big;
  obs.forEach((e,i)=>{const[x,y,w,r,dx,dy,dr]=L[i],k=Math.min(w*H,W*(W>640?.3:.66)),q=i===4?seg(p,.1,.62):g;e.style.width=k+'px';
   e.style.transform=`translate(${x*W-k/2+dx*W*.62*q}px,${y*H-k*rat[i]/2+dy*H*.85*q}px) rotate(${r+dr*q}deg) scale(${1+(i===4?0:.5)*q})`});
  $('l1').style.fontStretch=$('l2').style.fontStretch=mix(125,62,seg(p,0,.4))+'%';
  $('l1').style.transform=`translateY(${-g*H*.5}px)`;$('l2').style.transform=`translateY(${g*H*.6}px)`;
- if(!still){const o=seg(p,.34,.62);$('who').style.opacity=o;$('who').style.transform=`scale(${mix(.8,1,o)})`}}
+ if(!still){document.querySelector('.foot').style.opacity=1-seg(p,.01,.09);const o=seg(p,.34,.62);$('who').style.opacity=o;$('who').style.transform=`scale(${mix(.8,1,o)})`}}
 // WARD: posizioni misurate sugli screenshot, in percentuale dello schermo [sinistra, alto, larghezza]
 const pg=[[10.1,34.5,81.3],[18.8,13.7,62.4],[18.3,32.1,35.1]];
 function ward(){const p=prog($('progetti'),1),S=$('scr'),w=S.clientWidth/100,h=S.clientHeight/100,
@@ -98,9 +98,11 @@ function fab(){const p=prog($('fab'),.56),W=cv.clientWidth,H=cv.clientHeight,d=M
   const k=1-cl(Math.abs(T-77.6)/2.4);if(k>0){cx.strokeStyle=INK;cx.globalAlpha=k;cx.lineWidth=4;box(nx-nd/2-7,ny[1]-nd/2-7,nd+14,nd+14,nd*.34);cx.stroke();cx.globalAlpha=1}}
  if(T>84&&T<91)msg('tocca a te',nx,mix(ny[0]+e,ny[1]-e*.4,seg(T,84.5,89.5)),'#e2ff45',INK,ap(84,91));
  cap($('fc'),T<49?0:T<69?1:T<86?2:3)}
-function food(){const r=$('food').getBoundingClientRect(),q=still?.5:cl((innerHeight-r.top)/(innerHeight+r.height));$('f1').style.transform=`translateX(${mix(24,-42,q)}vw)`;$('f2').style.transform=`translateX(${mix(-62,4,q)}vw)`}
+function food(){const r=$('food').getBoundingClientRect(),q=still?.5:cl((innerHeight-r.top)/(innerHeight+r.height)),W=document.documentElement.clientWidth,g=Math.max(W*.05,18);
+ // le due scritte si incrociano restando sempre dentro lo schermo
+ for(const[i,t]of[['f1',1-q],['f2',q]])$(i).style.transform=`translateX(${mix(g,W-g-$(i).offsetWidth,t)}px)`}
 // testo che si accende
-const tx=$('txt');tx.innerHTML=tx.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=[...tx.children];
+const tx=$('txt');for(const e of tx.children)e.innerHTML=e.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=[...tx.querySelectorAll('span')];
 function esp(){const p=prog($('esp'),1);ws.forEach((w,i)=>w.style.opacity=mix(.32,1,cl((p/.85)*(ws.length+4)-i,0,1)))}
 const all=[['top',hero],['progetti',ward],['padel',padel],['fab',fab],['food',food],['esp',esp]];
 let q=0;const draw=f=>{q=0;for(const[i,fn]of all)if(f===true||near($(i)))fn()},ask=()=>{if(!q)q=requestAnimationFrame(()=>draw())};
