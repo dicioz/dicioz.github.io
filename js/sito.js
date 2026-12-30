@@ -106,7 +106,22 @@ function food(){const r=$('food').getBoundingClientRect(),q=still?.5:cl((innerHe
 // testo che si accende
 const tx=$('txt');for(const e of tx.children)e.innerHTML=e.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=[...tx.querySelectorAll('span')];
 function esp(){const p=prog($('esp'),1);ws.forEach((w,i)=>w.style.opacity=mix(.32,1,cl((p/.85)*(ws.length+4)-i,0,1)))}
-const all=[['top',hero],['progetti',ward],['padel',padel],['fab',fab],['food',food],['esp',esp]];
+// Deloitte: i tre componenti entrano nella pagina, si riusano in un'altra, poi il percorso di sottoscrizione e la tesi
+const slots=[['da',24,64,-60,-190,-14],['db',24,232,-90,330,12],['dc',308,232,420,300,-16]],fs=[...document.querySelectorAll('#ds2 .fs')],fd=[...document.querySelectorAll('#ds2 .fd')],fi=[...document.querySelectorAll('#ds2 .fi')];
+function deloitte(){const p=prog($('deloitte'),.3),two=seg(p,.33,.46),out=seg(p,.55,.62),bk=seg(p,.84,.91),k=mix(1,.68,two),X=mix(20,0,two),Y=mix(52,8,two)-out*40,o=1-out;
+ T($('dw'),X,Y,k,o);T($('dw2'),mix(700,232,two),mix(300,226,two)+out*40,.68,Math.min(two*2,1)*o);
+ slots.forEach(([id,x,y,dx,dy,r],i)=>{const t=seg(p,.03+i*.07,.13+i*.07);T($(id),X+k*mix(x+dx,x,t),Y+k*mix(y+dy,y,t),k*mix(.8,1,t),o,mix(r,0,t))});
+ T($('df'),20,52+(1-out)*60+bk*30,mix(.94,1,out)*mix(1,.8,bk),out*(1-bk));
+ const f=cl((p-.62)/.19)*2;$('fl').setAttribute('stroke-dashoffset',380*(1-f/2));
+ fd.forEach((e,i)=>e.setAttribute('opacity',i===0?seg(p,.6,.63):cl((f-i+.12)*8)));
+ const st=f<.92?0:f<1.92?1:2;fs.forEach((e,i)=>e.setAttribute('opacity',i===st?1:0));
+ fi.forEach((e,i)=>{e.style.transformBox='fill-box';e.style.transform=`scaleX(${cl((f-.95-i*.25)*4)})`});
+ T($('dt'),mix(190,147,bk),mix(160,46,bk),mix(.7,1,bk),bk,mix(-9,-3,bk));
+ cap($('dcap'),p<.33?0:p<.57?1:p<.85?2:3)}
+// JECoMM: i gradini salgono uno dopo l'altro
+const gr=[...document.querySelectorAll('#ruoli li')];
+function ruoli(){if(still||innerWidth<=640){gr.forEach(e=>e.style.transform='');return}const r=gr[0].parentNode.getBoundingClientRect(),q=cl((innerHeight-r.top)/(innerHeight*.75));gr.forEach((e,i)=>e.style.transform=`translateY(${(1-seg(q,.1+i*.17,.42+i*.17))*101}%)`)}
+const all=[['top',hero],['progetti',ward],['padel',padel],['fab',fab],['food',food],['esp',esp],['deloitte',deloitte],['ruoli',ruoli]];
 let q=0;const draw=f=>{q=0;for(const[i,fn]of all)if(f===true||near($(i)))fn()},ask=()=>{if(!q)q=requestAnimationFrame(()=>draw())};
 addEventListener('scroll',ask,{passive:true});const all2=()=>{fit();draw(true)};addEventListener('resize',all2);all2();document.fonts?.ready.then(all2);
 const gal=$('gal'),go=d=>gal.scrollBy({left:d*(gal.children[0].offsetWidth+14),behavior:still?'auto':'smooth'});
