@@ -106,7 +106,7 @@ function food(){const r=$('food').getBoundingClientRect(),q=still?.5:cl((innerHe
 // testo che si accende
 const tx=$('txt');for(const e of tx.children)e.innerHTML=e.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=[...tx.querySelectorAll('span')];
 function esp(){const p=prog($('esp'),1);ws.forEach((w,i)=>w.style.opacity=mix(.32,1,cl((p/.85)*(ws.length+4)-i,0,1)))}
-// Deloitte: i tre componenti entrano nella pagina, si riusano in un'altra, poi il percorso di sottoscrizione e la tesi
+// Deloitte: i componenti entrano nella pagina, si riusano in un'altra, poi il percorso di sottoscrizione e la tesi
 const slots=[['da',24,64,-60,-190,-14],['db',24,232,-90,330,12],['dc',308,232,420,300,-16]],fs=[...document.querySelectorAll('#ds2 .fs')],fd=[...document.querySelectorAll('#ds2 .fd')],fi=[...document.querySelectorAll('#ds2 .fi')];
 function deloitte(){const p=prog($('deloitte'),.3),two=seg(p,.33,.46),out=seg(p,.55,.62),bk=seg(p,.84,.91),k=mix(1,.68,two),X=mix(20,0,two),Y=mix(52,8,two)-out*40,o=1-out;
  T($('dw'),X,Y,k,o);T($('dw2'),mix(700,232,two),mix(300,226,two)+out*40,.68,Math.min(two*2,1)*o);
