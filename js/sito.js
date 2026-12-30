@@ -110,7 +110,7 @@ function esp(){const p=prog($('esp'),1);ws.forEach((w,i)=>w.style.opacity=mix(.3
 const slots=[['da',24,64,-60,-190,-14],['db',24,232,-90,330,12],['dc',308,232,420,300,-16]],fs=[...document.querySelectorAll('#ds2 .fs')],fd=[...document.querySelectorAll('#ds2 .fd')],fi=[...document.querySelectorAll('#ds2 .fi')];
 function deloitte(){const p=prog($('deloitte'),.3),two=seg(p,.33,.46),out=seg(p,.55,.62),bk=seg(p,.84,.91),k=mix(1,.68,two),X=mix(20,0,two),Y=mix(52,8,two)-out*40,o=1-out;
  T($('dw'),X,Y,k,o);T($('dw2'),mix(700,232,two),mix(300,226,two)+out*40,.68,Math.min(two*2,1)*o);
- slots.forEach(([id,x,y,dx,dy,r],i)=>{const t=seg(p,.03+i*.07,.13+i*.07);T($(id),X+k*mix(x+dx,x,t),Y+k*mix(y+dy,y,t),k*mix(.8,1,t),o,mix(r,0,t))});
+ slots.forEach(([id,x,y,dx,dy,r],i)=>{if(i===0&&innerWidth<=640){dx=640;dy=30}const t=seg(p,.03+i*.07,.13+i*.07);T($(id),X+k*mix(x+dx,x,t),Y+k*mix(y+dy,y,t),k*mix(.8,1,t),o,mix(r,0,t))});
  T($('df'),20,52+(1-out)*60+bk*30,mix(.94,1,out)*mix(1,.8,bk),out*(1-bk));
  const f=cl((p-.62)/.19)*2;$('fl').setAttribute('stroke-dashoffset',380*(1-f/2));
  fd.forEach((e,i)=>e.setAttribute('opacity',i===0?seg(p,.6,.63):cl((f-i+.12)*8)));
